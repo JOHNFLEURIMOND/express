@@ -5,7 +5,7 @@ const express = require('express');
 const bodyParser = require('body-parser')
 const app = express();
 
-var db = database.db
+var db
 
 MongoClient.connect('REMOVED_LEGACY_MONGODB_URI', (err, client) => {
   if (err) return console.log(err)
@@ -14,6 +14,7 @@ MongoClient.connect('REMOVED_LEGACY_MONGODB_URI', (err, client) => {
     console.log('listening on 3000')
   })
 })
+
 
 app.use(bodyParser.urlencoded({
   extended: true
@@ -43,3 +44,8 @@ app.post('/quotes', (req, res) => {
     res.redirect('/')
   })
 })
+
+
+// app.get('/', (req, res) => {
+//   var cursor = db.collection('quotes').find()
+// })
