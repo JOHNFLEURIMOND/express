@@ -7,7 +7,12 @@ const app = express();
 
 var db
 
-MongoClient.connect('REMOVED_LEGACY_MONGODB_URI', (err, client) => {
+if (!process.env.MONGODB_URI) {
+  console.error('MONGODB_URI environment variable is required')
+  process.exit(1)
+}
+
+MongoClient.connect(process.env.MONGODB_URI, (err, client) => {
   if (err) return console.log(err)
   db = client.db('express-practice') // whatever your database name is
   app.listen(3000, () => {
